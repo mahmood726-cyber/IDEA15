@@ -1,0 +1,62 @@
+{
+  "analysis_date": "2025-01-17",
+  "historical_trials": {
+    "ACAS_1995": {
+      "statin_usage_pct": 0.0,
+      "annual_baseline_risk_pct": 2.2,
+      "NNT": 16.94915254237288,
+      "NNH": 37.03703703703703,
+      "ratio": 0.4576271186440678,
+      "verdict": "net_benefit"
+    },
+    "ACST1_2004": {
+      "statin_usage_pct": 20.0,
+      "annual_baseline_risk_pct": 2.3600000000000003,
+      "NNT": 18.51851851851852,
+      "NNH": 32.25806451612903,
+      "ratio": 0.5740740740740741,
+      "verdict": "net_benefit"
+    }
+  },
+  "modern_scenarios": {
+    "conservative": {
+      "statin_usage_pct": 85.0,
+      "annual_baseline_risk_pct": 0.62,
+      "NNT": Infinity,
+      "NNH": 37.03703703703703,
+      "ratio": Infinity,
+      "net_harm_per_100": 2.7000000000000006,
+      "verdict": "net_harm"
+    },
+    "realistic": {
+      "statin_usage_pct": 85.0,
+      "annual_baseline_risk_pct": 0.6,
+      "NNT": Infinity,
+      "NNH": 32.25806451612903,
+      "ratio": Infinity,
+      "net_harm_per_100": 3.1,
+      "verdict": "net_harm"
+    },
+    "intensive_omt": {
+      "statin_usage_pct": 90.0,
+      "annual_baseline_risk_pct": 0.5,
+      "NNT": Infinity,
+      "NNH": 32.25806451612903,
+      "ratio": Infinity,
+      "net_harm_per_100": 3.1,
+      "verdict": "net_harm"
+    }
+  },
+  "transportability_analysis": {
+    "source_statin_usage_pct": 0.0,
+    "target_statin_usage_pct": 85.0,
+    "covariate_shift_percentage_points": 85.0,
+    "source_baseline_annual_risk_pct": 2.2,
+    "target_baseline_annual_risk_pct": 0.6,
+    "baseline_risk_ratio": 0.2727272727272727,
+    "baseline_risk_reduction_pct": 72.72727272727273,
+    "effect_modification_strength": 0.8556149732620322,
+    "transportability_verdict": "FAILED - Strong effect modification detected"
+  },
+  "conclusion": "EVIDENCE OBSOLESCENCE CONFIRMED - Statin revolution invalidated 1990s trials"
+}
