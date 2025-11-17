@@ -1,9 +1,173 @@
 {
   "analysis_date": "2025-01-17",
+  "methodology_note": "Uses proper time-to-event calculations (NOT linear approximation)",
+  "sensitivity_analysis": {
+    "base_scenario": {
+      "baseline": 0.6,
+      "periop": 3.1,
+      "rrr": 0.5
+    },
+    "sensitivity_results": [
+      {
+        "parameter_varied": "Baseline Risk",
+        "baseline_annual": 0.4,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -2.1119441199007967,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Baseline Risk",
+        "baseline_annual": 0.5,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -1.8686409176659842,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Baseline Risk",
+        "baseline_annual": 0.6,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -1.6268116067467,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Baseline Risk",
+        "baseline_annual": 0.7,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -1.3864509988405351,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Baseline Risk",
+        "baseline_annual": 0.8,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -1.1475539168256028,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Perioperative Risk",
+        "baseline_annual": 0.6,
+        "periop_risk": 1.5,
+        "rrr": 0.5,
+        "arr_5yr": -0.026811606746700356,
+        "nnt": Infinity,
+        "nnh": 66.66666666666667,
+        "net_harm_per_100": 1.5,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Perioperative Risk",
+        "baseline_annual": 0.6,
+        "periop_risk": 2.0,
+        "rrr": 0.5,
+        "arr_5yr": -0.5268116067467004,
+        "nnt": Infinity,
+        "nnh": 50.0,
+        "net_harm_per_100": 2.0,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Perioperative Risk",
+        "baseline_annual": 0.6,
+        "periop_risk": 2.7,
+        "rrr": 0.5,
+        "arr_5yr": -1.2268116067467005,
+        "nnt": Infinity,
+        "nnh": 37.03703703703703,
+        "net_harm_per_100": 2.7000000000000006,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Perioperative Risk",
+        "baseline_annual": 0.6,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -1.6268116067467,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Perioperative Risk",
+        "baseline_annual": 0.6,
+        "periop_risk": 4.0,
+        "rrr": 0.5,
+        "arr_5yr": -2.5268116067467004,
+        "nnt": Infinity,
+        "nnh": 25.0,
+        "net_harm_per_100": 4.0,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Relative Risk Reduction",
+        "baseline_annual": 0.6,
+        "periop_risk": 3.1,
+        "rrr": 0.0,
+        "arr_5yr": -3.1000000000000005,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Relative Risk Reduction",
+        "baseline_annual": 0.6,
+        "periop_risk": 3.1,
+        "rrr": 0.25,
+        "arr_5yr": -2.3656255673756483,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Relative Risk Reduction",
+        "baseline_annual": 0.6,
+        "periop_risk": 3.1,
+        "rrr": 0.5,
+        "arr_5yr": -1.6268116067467,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      },
+      {
+        "parameter_varied": "Relative Risk Reduction",
+        "baseline_annual": 0.6,
+        "periop_risk": 3.1,
+        "rrr": 0.75,
+        "arr_5yr": -0.8835380196918847,
+        "nnt": Infinity,
+        "nnh": 32.25806451612903,
+        "net_harm_per_100": 3.1,
+        "verdict": "Harm"
+      }
+    ]
+  },
   "historical_trials": {
     "ACAS_1995": {
       "statin_usage_pct": 0.0,
-      "annual_baseline_risk_pct": 2.2,
+      "annual_baseline_risk_pct": 2.3037258466208965,
       "NNT": 16.94915254237288,
       "NNH": 37.03703703703703,
       "ratio": 0.4576271186440678,
@@ -11,7 +175,7 @@
     },
     "ACST1_2004": {
       "statin_usage_pct": 20.0,
-      "annual_baseline_risk_pct": 2.3600000000000003,
+      "annual_baseline_risk_pct": 2.479994517424844,
       "NNT": 18.51851851851852,
       "NNH": 32.25806451612903,
       "ratio": 0.5740740740740741,

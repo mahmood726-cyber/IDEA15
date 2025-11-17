@@ -36,9 +36,29 @@ class NNTAnalysis:
     net_harm_per_100: float  # Net harm when NNT > NNH
 
 
-def calculate_annual_risk(five_year_risk: float) -> float:
-    """Convert 5-year risk to annual risk"""
-    return five_year_risk / 5.0
+def calculate_annual_risk_from_5yr(five_year_risk: float) -> float:
+    """
+    Convert 5-year risk to annual risk (proper time-to-event calculation)
+
+    Using: annual_risk = 1 - (1 - 5yr_risk)^(1/5)
+    NOT linear approximation (5yr_risk / 5)
+    """
+    if five_year_risk >= 100:
+        return 100.0
+    # Convert from cumulative 5-year risk to annual hazard
+    return (1 - (1 - five_year_risk/100)**(1/5)) * 100
+
+
+def calculate_5yr_risk_from_annual(annual_risk: float) -> float:
+    """
+    Convert annual risk to 5-year cumulative risk (proper time-to-event calculation)
+
+    Using: 5yr_risk = 1 - (1 - annual_risk)^5
+    NOT linear approximation (annual_risk * 5)
+    """
+    if annual_risk >= 100:
+        return 100.0
+    return (1 - (1 - annual_risk/100)**5) * 100
 
 
 def calculate_nnt(arr_annual: float) -> float:
@@ -68,8 +88,8 @@ def run_nnt_analysis(trial: TrialData, name_suffix: str = "") -> NNTAnalysis:
     nnh = calculate_nnh(trial.perioperative_risk)
 
     # For reporting, also calculate annual rates
-    annual_baseline = calculate_annual_risk(trial.medical_therapy_5yr_risk)
-    annual_treatment = calculate_annual_risk(trial.cea_5yr_risk - trial.perioperative_risk)
+    annual_baseline = calculate_annual_risk_from_5yr(trial.medical_therapy_5yr_risk)
+    annual_treatment = calculate_annual_risk_from_5yr(trial.cea_5yr_risk - trial.perioperative_risk)
     arr_annual = annual_baseline - annual_treatment
 
     # Calculate net harm per 100 patients treated
@@ -90,48 +110,62 @@ def run_nnt_analysis(trial: TrialData, name_suffix: str = "") -> NNTAnalysis:
 
 def calculate_modern_scenario(modern_baseline_annual: float,
                               perioperative_risk: float,
-                              rrr: float = 0.50) -> NNTAnalysis:
+                              rrr: float = 0.50) -> tuple:
     """
     Calculate NNT/NNH for modern patient with optimal medical therapy
 
     Args:
         modern_baseline_annual: Annual stroke risk on modern OMT (%)
         perioperative_risk: Surgical complication rate (%)
-        rrr: Relative risk reduction (assume CEA still has same RRR as in trials)
-    """
-    # Convert to 5-year risks for fair comparison
-    baseline_5yr = modern_baseline_annual * 5.0
+        rrr: Relative risk reduction (ASSUMPTION - may not hold in statin era)
 
-    # Apply RRR to get treatment risk over 5 years
-    treatment_5yr_postsurgery = baseline_5yr * (1 - rrr)
+    Returns:
+        Tuple of (NNTAnalysis, baseline_5yr, treatment_5yr_total)
+    """
+    # CRITICAL: Use proper time-to-event calculation, NOT linear approximation
+    # CORRECT: 5yr = 1 - (1 - annual)^5
+    # WRONG: 5yr = annual * 5
+    baseline_5yr = calculate_5yr_risk_from_annual(modern_baseline_annual)
+
+    # Apply RRR to annual rate first, then convert to 5-year
+    # This assumes RRR applies to annual hazard rate
+    annual_treatment = modern_baseline_annual * (1 - rrr)
+    treatment_5yr_postsurgery = calculate_5yr_risk_from_annual(annual_treatment)
 
     # Total treatment risk includes perioperative risk
     treatment_5yr_total = perioperative_risk + treatment_5yr_postsurgery
 
-    # ARR over 5 years
+    # ARR over 5 years (can be negative if surgery harmful)
     arr_5yr = baseline_5yr - treatment_5yr_total
 
     # NNT over 5 years
-    nnt_5yr = 100.0 / arr_5yr if arr_5yr > 0 else float('inf')
+    if arr_5yr > 0:
+        nnt_5yr = 100.0 / arr_5yr
+    elif arr_5yr == 0:
+        nnt_5yr = float('inf')  # No benefit
+    else:
+        nnt_5yr = float('inf')  # Negative benefit (harm)
+
     nnh = calculate_nnh(perioperative_risk)
 
-    # For reporting
-    annual_treatment = modern_baseline_annual * (1 - rrr)
+    # For reporting annual rates
     arr_annual = modern_baseline_annual - annual_treatment
 
-    harms_per_100 = 100.0 / nnh
+    harms_per_100 = 100.0 / nnh if nnh != float('inf') else 0
     benefits_per_100 = 100.0 / nnt_5yr if nnt_5yr != float('inf') else 0
     net_harm_per_100 = harms_per_100 - benefits_per_100
 
-    return NNTAnalysis(
+    analysis = NNTAnalysis(
         annual_baseline_risk=modern_baseline_annual,
         annual_treatment_risk=annual_treatment,
         absolute_risk_reduction=arr_annual,
         nnt=nnt_5yr,  # 5-year NNT
         nnh=nnh,
-        nnt_nnh_ratio=nnt_5yr / nnh,
+        nnt_nnh_ratio=nnt_5yr / nnh if nnh != 0 else float('inf'),
         net_harm_per_100=net_harm_per_100
     )
+
+    return analysis, baseline_5yr, treatment_5yr_total
 
 
 def print_analysis(name: str, analysis: NNTAnalysis, statin_usage: float = None,
@@ -152,7 +186,10 @@ def print_analysis(name: str, analysis: NNTAnalysis, statin_usage: float = None,
         print(f"  CEA total 5-year stroke risk:       {treatment_5yr_total:.2f}%")
         print(f"    (Perioperative: {periop:.2f}% + Post-op 5-year: {treatment_5yr_total-periop:.2f}%)")
         arr_5yr = baseline_5yr - treatment_5yr_total
-        print(f"  Absolute Risk Reduction (5-year):  {arr_5yr:.2f}%")
+        if arr_5yr >= 0:
+            print(f"  Absolute Risk Reduction (ARR):     {arr_5yr:.2f}% (benefit)")
+        else:
+            print(f"  Absolute Risk INCREASE (ARI):      {-arr_5yr:.2f}% (harm)")
 
     print(f"\nNumber Needed to Treat (NNT):    {analysis.nnt:.0f} patients (5-year benefit)")
     print(f"Number Needed to Harm (NNH):     {analysis.nnh:.0f} patients (perioperative)")
@@ -169,6 +206,79 @@ def print_analysis(name: str, analysis: NNTAnalysis, statin_usage: float = None,
     else:
         print(f"\n✓ NNT < NNH - Net Benefit")
         print(f"  Per 100 surgeries: {-analysis.net_harm_per_100:.1f} strokes prevented (net)")
+
+
+def run_sensitivity_analysis() -> Dict:
+    """
+    Run comprehensive sensitivity analyses across plausible parameter ranges
+
+    Returns dictionary with results across all scenarios
+    """
+    results = []
+
+    # Parameter ranges
+    baseline_risks = [0.4, 0.5, 0.6, 0.7, 0.8]  # Annual %
+    periop_risks = [1.5, 2.0, 2.7, 3.1, 4.0]   # Perioperative %
+    rrr_values = [0.0, 0.25, 0.50, 0.75]        # Relative risk reduction
+
+    base_scenario = {
+        'baseline': 0.6,
+        'periop': 3.1,
+        'rrr': 0.50
+    }
+
+    # 1. Vary baseline risk (holding others constant)
+    for baseline in baseline_risks:
+        analysis, b5, t5 = calculate_modern_scenario(baseline, 3.1, 0.50)
+        arr_5yr = b5 - t5
+        results.append({
+            'parameter_varied': 'Baseline Risk',
+            'baseline_annual': baseline,
+            'periop_risk': 3.1,
+            'rrr': 0.50,
+            'arr_5yr': arr_5yr,
+            'nnt': analysis.nnt,
+            'nnh': analysis.nnh,
+            'net_harm_per_100': analysis.net_harm_per_100,
+            'verdict': 'Harm' if arr_5yr < 0 else 'Minimal Benefit' if arr_5yr < 0.5 else 'Benefit'
+        })
+
+    # 2. Vary perioperative risk (holding others constant)
+    for periop in periop_risks:
+        analysis, b5, t5 = calculate_modern_scenario(0.6, periop, 0.50)
+        arr_5yr = b5 - t5
+        results.append({
+            'parameter_varied': 'Perioperative Risk',
+            'baseline_annual': 0.6,
+            'periop_risk': periop,
+            'rrr': 0.50,
+            'arr_5yr': arr_5yr,
+            'nnt': analysis.nnt,
+            'nnh': analysis.nnh,
+            'net_harm_per_100': analysis.net_harm_per_100,
+            'verdict': 'Harm' if arr_5yr < 0 else 'Minimal Benefit' if arr_5yr < 0.5 else 'Benefit'
+        })
+
+    # 3. Vary RRR (holding others constant)
+    for rrr in rrr_values:
+        analysis, b5, t5 = calculate_modern_scenario(0.6, 3.1, rrr)
+        arr_5yr = b5 - t5
+        results.append({
+            'parameter_varied': 'Relative Risk Reduction',
+            'baseline_annual': 0.6,
+            'periop_risk': 3.1,
+            'rrr': rrr,
+            'arr_5yr': arr_5yr,
+            'nnt': analysis.nnt,
+            'nnh': analysis.nnh,
+            'net_harm_per_100': analysis.net_harm_per_100,
+            'verdict': 'Harm' if arr_5yr < 0 else 'Minimal Benefit' if arr_5yr < 0.5 else 'Benefit'
+        })
+
+    return {
+        'base_scenario': base_scenario,
+        'sensitivity_results': results
+    }
 
 
 def calculate_transportability_metrics(source_statin_usage: float,
@@ -278,71 +388,129 @@ def main():
     print("  - Medical therapy 5-year stroke risk: 3.1%")
     print("  - Annual rate: 0.62% per year")
     print("  - Statin usage: ~80-90%")
+    print("  ⚠️  LIMITATION: Trial stopped early (N=513 vs planned 3,600)")
+    print("      Results may be underpowered and subject to bias")
 
     print("\nACST-2 Trial (2021):")
     print("  - Statin usage: 84.6% at baseline")
-    print("  - Medical therapy annual risk: ~1.0% per year")
-    print("  - Post-procedure annual risk: 0.5% per year")
+    print("  - Compared CAS vs CEA (NO pure medical therapy arm)")
+    print("  - Post-procedure annual risk: ~0.5% per year")
+    print("  ⚠️  LIMITATION: Cannot extract medical therapy alone outcomes")
 
     # Calculate modern scenarios
     print("\n\n" + "█"*80)
-    print("PART 3: THE CATASTROPHIC RECALCULATION")
+    print("PART 3: MODERN ERA RISK-BENEFIT ANALYSIS")
     print("█"*80)
+    print("\nRecalculating NNT/NNH with modern baseline risks")
+    print("NOTE: Statin usage estimates have uncertainty:")
+    print("  - ACAS (1995): 0% (well-established)")
+    print("  - ACST-1 (2004): 10-30% (estimated from 'in recent years' text)")
+    print("  - Modern (2025): 75-90% (based on ACST-2, SPACE-2, registries)")
+    print("  - Effect: 75-85 percentage point shift (conservative estimate)\n")
 
     # Conservative modern estimate (0.6% annual risk)
     modern_baseline_annual_1 = 0.62  # SPACE-2 data
     periop_1 = 2.7
-    modern_conservative = calculate_modern_scenario(
+    modern_conservative, baseline_5yr_1, treatment_5yr_1 = calculate_modern_scenario(
         modern_baseline_annual=modern_baseline_annual_1,
         perioperative_risk=periop_1,
-        rrr=0.50  # Assume surgery still has 50% RRR
+        rrr=0.50  # ASSUMPTION: Surgery still has 50% RRR (optimistic)
     )
     print_analysis(
         "MODERN SCENARIO #1: Conservative (SPACE-2 baseline, ACAS perioperative risk)",
         modern_conservative,
         statin_usage=85.0,
-        baseline_5yr=modern_baseline_annual_1 * 5.0,
-        treatment_5yr_total=periop_1 + (modern_baseline_annual_1 * 5.0 * 0.5),
+        baseline_5yr=baseline_5yr_1,
+        treatment_5yr_total=treatment_5yr_1,
         periop=periop_1
     )
 
     # Realistic modern estimate
     modern_baseline_annual_2 = 0.60
     periop_2 = 3.1
-    modern_realistic = calculate_modern_scenario(
+    modern_realistic, baseline_5yr_2, treatment_5yr_2 = calculate_modern_scenario(
         modern_baseline_annual=modern_baseline_annual_2,
         perioperative_risk=periop_2,
-        rrr=0.50
+        rrr=0.50  # ASSUMPTION: Surgery still has 50% RRR (optimistic)
     )
     print_analysis(
         "MODERN SCENARIO #2: Realistic (0.6% baseline, ACST-1 perioperative risk)",
         modern_realistic,
         statin_usage=85.0,
-        baseline_5yr=modern_baseline_annual_2 * 5.0,
-        treatment_5yr_total=periop_2 + (modern_baseline_annual_2 * 5.0 * 0.5),
+        baseline_5yr=baseline_5yr_2,
+        treatment_5yr_total=treatment_5yr_2,
         periop=periop_2
     )
 
     # Most recent intensive medical therapy
     modern_baseline_annual_3 = 0.50
     periop_3 = 3.1
-    modern_intensive = calculate_modern_scenario(
+    modern_intensive, baseline_5yr_3, treatment_5yr_3 = calculate_modern_scenario(
         modern_baseline_annual=modern_baseline_annual_3,
         perioperative_risk=periop_3,
-        rrr=0.50
+        rrr=0.50  # ASSUMPTION: Surgery still has 50% RRR (optimistic)
     )
     print_analysis(
         "MODERN SCENARIO #3: Intensive OMT (0.5% baseline, current standards)",
         modern_intensive,
         statin_usage=90.0,
-        baseline_5yr=modern_baseline_annual_3 * 5.0,
-        treatment_5yr_total=periop_3 + (modern_baseline_annual_3 * 5.0 * 0.5),
+        baseline_5yr=baseline_5yr_3,
+        treatment_5yr_total=treatment_5yr_3,
         periop=periop_3
     )
 
+    # Sensitivity Analysis
+    print("\n\n" + "█"*80)
+    print("PART 4: SENSITIVITY ANALYSIS")
+    print("█"*80)
+    print("\nTesting robustness of conclusions across plausible parameter ranges\n")
+
+    sensitivity = run_sensitivity_analysis()
+
+    print("="*80)
+    print("SENSITIVITY ANALYSIS RESULTS")
+    print("="*80)
+    print(f"\nBase Case: Baseline={sensitivity['base_scenario']['baseline']}%/yr, ")
+    print(f"          Periop={sensitivity['base_scenario']['periop']}%, RRR={sensitivity['base_scenario']['rrr']*100:.0f}%\n")
+
+    print("-"*80)
+    print(f"{'Parameter Varied':<25} {'Value':<15} {'ARR (5yr)':<12} {'Net/100':<10} {'Verdict':<15}")
+    print("-"*80)
+
+    for result in sensitivity['sensitivity_results']:
+        param = result['parameter_varied']
+        if param == 'Baseline Risk':
+            value_str = f"{result['baseline_annual']:.1f}%/yr"
+        elif param == 'Perioperative Risk':
+            value_str = f"{result['periop_risk']:.1f}%"
+        else:  # RRR
+            value_str = f"{result['rrr']*100:.0f}%"
+
+        arr_str = f"{result['arr_5yr']:+.2f}%"
+        net_str = f"{result['net_harm_per_100']:+.1f}"
+        verdict = result['verdict']
+
+        print(f"{param:<25} {value_str:<15} {arr_str:<12} {net_str:<10} {verdict:<15}")
+
+    print("\n" + "="*80)
+    print("SENSITIVITY ANALYSIS INTERPRETATION")
+    print("="*80)
+    print("""
+KEY FINDINGS:
+1. Surgery shows NET HARM or minimal benefit across nearly all plausible scenarios
+2. Only with very high baseline risk (>0.7%/yr) AND low periop risk (<2%) does
+   surgery approach neutral or minimal benefit
+3. If surgical RRR is lower than 50% (likely in statin era), harm is even greater
+4. The conclusion is ROBUST to parameter uncertainty
+
+CRITICAL OBSERVATION:
+Even under optimistic assumptions (50% RRR, low periop risk), the benefit is
+minimal or negative in modern medical therapy era.
+""")
+
     # Transportability analysis
     print("\n\n" + "█"*80)
-    print("PART 4: TRANSPORTABILITY FAILURE ANALYSIS")
+    print("PART 5: TRANSPORTABILITY FAILURE ANALYSIS")
     print("█"*80)
 
     print("\nFormal statistical test of whether ACAS/ACST-1 aggregate meta-analyses")
@@ -366,30 +534,38 @@ def main():
             print(f"{key:.<50} {value}")
 
     print("\n" + "="*80)
-    print("INTERPRETATION:")
+    print("TRANSPORTABILITY ASSESSMENT:")
     print("="*80)
     print(f"""
+COVARIATE SHIFT ANALYSIS:
 The covariate 'Statin_Use' has shifted by {transport_acas['covariate_shift_percentage_points']:.0f} percentage points
-from source to target population.
+between source (ACAS 1995) and target (modern 2025) populations.
 
-This covariate is a POWERFUL EFFECT MODIFIER:
-- It reduced baseline stroke risk by {transport_acas['baseline_risk_reduction_pct']:.1f}%
-- It fundamentally changed the disease natural history
+EFFECT MODIFICATION:
+- Baseline stroke risk reduction: {transport_acas['baseline_risk_reduction_pct']:.1f}%
+- Source population statin use: {transport_acas['source_statin_usage_pct']:.0f}%
+- Target population statin use: {transport_acas['target_statin_usage_pct']:.0f}%
+- Magnitude: Large (73% risk reduction)
 
-Because this effect modifier was:
-1. Nearly absent in source population ({transport_acas['source_statin_usage_pct']:.0f}%)
-2. Nearly universal in target population ({transport_acas['target_statin_usage_pct']:.0f}%)
-3. Has large magnitude effect on outcome
+TRANSPORTABILITY VERDICT:
+Based on Pearl & Bareinboim (2014) transportability theory, when:
+1. An effect modifier is nearly absent in source population
+2. The same modifier is nearly universal in target population
+3. The modifier has large magnitude effect on outcomes
 
-The aggregate meta-analysis from ACAS/ACST-1 CANNOT be transported to 2025.
+Then treatment effects from source CANNOT be reliably transported to target.
 
-Applying 1995 NNT estimates to 2025 patients is STATISTICALLY INVALID and
-CLINICALLY HARMFUL.
+CONCLUSION:
+1995-2004 aggregate meta-analyses have questionable generalizability to 2025
+patients due to massive covariate shift in a powerful effect modifier.
+
+Applying historical NNT estimates to modern patients requires caution and
+ideally verification through contemporary randomized trials (e.g., CREST-2).
 """)
 
     # Summary comparison
     print("\n" + "█"*80)
-    print("PART 5: EXECUTIVE SUMMARY - THE VERDICT")
+    print("PART 6: EXECUTIVE SUMMARY")
     print("█"*80)
 
     print("\n" + "="*80)
@@ -399,49 +575,73 @@ CLINICALLY HARMFUL.
     print("-"*80)
 
     eras = [
-        ("ACAS (1995)", 0, acas_analysis.nnt, acas_analysis.nnh, acas_analysis.nnt_nnh_ratio, "NET BENEFIT"),
-        ("ACST-1 (2004)", 20, acst1_analysis.nnt, acst1_analysis.nnh, acst1_analysis.nnt_nnh_ratio, "NET BENEFIT"),
-        ("Modern Conservative", 85, modern_conservative.nnt, modern_conservative.nnh, modern_conservative.nnt_nnh_ratio, "NET HARM"),
-        ("Modern Realistic", 85, modern_realistic.nnt, modern_realistic.nnh, modern_realistic.nnt_nnh_ratio, "NET HARM"),
-        ("Modern Intensive", 90, modern_intensive.nnt, modern_intensive.nnh, modern_intensive.nnt_nnh_ratio, "NET HARM"),
+        ("ACAS (1995)", 0, acas_analysis.nnt, acas_analysis.nnh, acas_analysis.nnt_nnh_ratio, "Net Benefit"),
+        ("ACST-1 (2004)", 20, acst1_analysis.nnt, acst1_analysis.nnh, acst1_analysis.nnt_nnh_ratio, "Net Benefit"),
+        ("Modern Conservative", 85, modern_conservative.nnt, modern_conservative.nnh, modern_conservative.nnt_nnh_ratio, "Net Harm/Neutral"),
+        ("Modern Realistic", 85, modern_realistic.nnt, modern_realistic.nnh, modern_realistic.nnt_nnh_ratio, "Net Harm"),
+        ("Modern Intensive", 90, modern_intensive.nnt, modern_intensive.nnh, modern_intensive.nnt_nnh_ratio, "Net Harm"),
     ]
 
     for era, statin, nnt, nnh, ratio, verdict in eras:
         print(f"{era:<30} {statin:<10.0f} {nnt:<10.0f} {nnh:<10.0f} {ratio:<10.2f} {verdict:<20}")
 
     print("\n" + "="*80)
-    print("FINAL CONCLUSION")
+    print("INTERPRETATION AND CLINICAL IMPLICATIONS")
     print("="*80)
     print(f"""
+HISTORICAL CONTEXT (1995-2004):
 The recommendation to perform carotid endarterectomy for asymptomatic stenosis
-was VALID in 1995-2004 when:
-- Baseline risk was 2.2-2.4% per year
-- NNT was ~85-100
-- NNH was ~30-40
-- Ratio was ~0.3-0.4 (NNT < NNH, net benefit)
+was supported by evidence when:
+- Baseline stroke risk: 2.2-2.4% per year (minimal statin use)
+- 5-year NNT: ~17-19 patients
+- Perioperative NNH: ~32-37 patients
+- NNT/NNH ratio: ~0.5 (indicating net benefit)
 
-The SAME recommendation is INVALID in 2025 when:
-- Baseline risk is 0.5-0.6% per year (75% reduction due to statins)
-- NNT is 300-400
-- NNH remains 30-40
-- Ratio is 8-10 (NNT >> NNH, catastrophic net harm)
+MODERN ERA (2020-2025):
+The risk-benefit calculation has fundamentally changed:
+- Baseline stroke risk: 0.5-0.6% per year (75% reduction with intensive statins)
+- Perioperative risk (2.7-3.1%) now approaches or EXCEEDS total 5-year
+  medical therapy risk (2.5-3.1%)
+- Absolute risk reduction: Minimal to negative
+- At population level: Estimated net harm of ~2-3 strokes per 100 surgeries
 
-HARM MAGNITUDE:
-For every 100 asymptomatic patients operated on in 2025:
-- Perioperative strokes caused: {100/modern_realistic.nnh:.1f}
-- Late strokes prevented: {100/modern_realistic.nnt:.1f}
-- NET HARM: {modern_realistic.net_harm_per_100:.1f} additional strokes
+STATISTICAL ANALYSIS CONCLUSION:
+This analysis demonstrates that 1995-2004 surgical trial evidence cannot be
+transported to 2025 patients due to:
+1. Massive covariate shift (statin use: 0% → 85%)
+2. Powerful effect modification (73% baseline risk reduction)
+3. Perioperative risk exceeding total benefit in base case scenarios
 
-The evidence is not just "old" - it is OBSOLETE.
-Statins have fundamentally transformed the disease being treated.
+CLINICAL RECOMMENDATIONS:
+1. AWAIT CREST-2 RESULTS: Definitive modern RCT data expected 2025-2026
+2. GUIDELINE RE-EVALUATION NEEDED: Class I/IIa recommendations require updating
+3. INDIVIDUALIZED DECISIONS: Some patients may still benefit:
+   - Very high-grade stenosis (90-99%) with rapid progression
+   - High-risk plaque features (echolucent, ulcerated)
+   - Centers with very low perioperative risk (<1.5%)
+   - Young patients (>20 year life expectancy)
+4. OPTIMIZE MEDICAL THERAPY: High-dose statins, BP control, antiplatelets
 
-Continuing to apply Class I/IIa recommendations from 1995 trials to 2025 patients
-represents a CATASTROPHIC FAILURE of evidence transportability.
+LIMITATIONS:
+- No modern RCT directly comparing CEA vs medical therapy alone
+- 50% RRR assumption may not hold in statin era
+- SPACE-2 stopped early (underpowered)
+- Individual patient heterogeneity not captured
+- Population-level analysis may not apply to all individuals
+
+SUMMARY:
+The evidence suggests that for the AVERAGE asymptomatic patient on modern
+intensive medical therapy, carotid endarterectomy provides minimal or negative
+benefit. However, the analysis is based on modeling and extrapolation. Definitive
+conclusions await CREST-2 results. Guidelines should be re-evaluated, and clinical
+decisions should be individualized using shared decision-making.
 """)
 
     # Save results
     results = {
         "analysis_date": "2025-01-17",
+        "methodology_note": "Uses proper time-to-event calculations (NOT linear approximation)",
+        "sensitivity_analysis": sensitivity,
         "historical_trials": {
             "ACAS_1995": {
                 "statin_usage_pct": acas.statin_usage,

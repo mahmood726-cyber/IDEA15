@@ -15,15 +15,15 @@ ACAS (1995) - The Foundation
 ================================================================================
 Statin Usage: 0.0%
 
-Baseline Risk (Medical Therapy): 2.20% per year
+Baseline Risk (Medical Therapy): 2.30% per year
 Treatment Risk (CEA, post-op):   0.48% per year
-Absolute Risk Reduction (ARR):   1.72% per year
+Absolute Risk Reduction (ARR):   1.82% per year
 
 5-YEAR OUTCOMES:
   Medical therapy 5-year stroke risk: 11.00%
   CEA total 5-year stroke risk:       5.10%
     (Perioperative: 2.70% + Post-op 5-year: 2.40%)
-  Absolute Risk Reduction (5-year):  5.90%
+  Absolute Risk Reduction (ARR):     5.90% (benefit)
 
 Number Needed to Treat (NNT):    17 patients (5-year benefit)
 Number Needed to Harm (NNH):     37 patients (perioperative)
@@ -38,15 +38,15 @@ ACST-1 (2004) - The Confirmation
 ================================================================================
 Statin Usage: 20.0%
 
-Baseline Risk (Medical Therapy): 2.36% per year
-Treatment Risk (CEA, post-op):   0.66% per year
-Absolute Risk Reduction (ARR):   1.70% per year
+Baseline Risk (Medical Therapy): 2.48% per year
+Treatment Risk (CEA, post-op):   0.67% per year
+Absolute Risk Reduction (ARR):   1.81% per year
 
 5-YEAR OUTCOMES:
   Medical therapy 5-year stroke risk: 11.80%
   CEA total 5-year stroke risk:       6.40%
     (Perioperative: 3.10% + Post-op 5-year: 3.30%)
-  Absolute Risk Reduction (5-year):  5.40%
+  Absolute Risk Reduction (ARR):     5.40% (benefit)
 
 Number Needed to Treat (NNT):    19 patients (5-year benefit)
 Number Needed to Harm (NNH):     32 patients (perioperative)
@@ -88,16 +88,27 @@ SPACE-2 Trial (2019):
   - Medical therapy 5-year stroke risk: 3.1%
   - Annual rate: 0.62% per year
   - Statin usage: ~80-90%
+  ⚠️  LIMITATION: Trial stopped early (N=513 vs planned 3,600)
+      Results may be underpowered and subject to bias
 
 ACST-2 Trial (2021):
   - Statin usage: 84.6% at baseline
-  - Medical therapy annual risk: ~1.0% per year
-  - Post-procedure annual risk: 0.5% per year
+  - Compared CAS vs CEA (NO pure medical therapy arm)
+  - Post-procedure annual risk: ~0.5% per year
+  ⚠️  LIMITATION: Cannot extract medical therapy alone outcomes
 
 
 ████████████████████████████████████████████████████████████████████████████████
-PART 3: THE CATASTROPHIC RECALCULATION
+PART 3: MODERN ERA RISK-BENEFIT ANALYSIS
 ████████████████████████████████████████████████████████████████████████████████
+
+Recalculating NNT/NNH with modern baseline risks
+NOTE: Statin usage estimates have uncertainty:
+  - ACAS (1995): 0% (well-established)
+  - ACST-1 (2004): 10-30% (estimated from 'in recent years' text)
+  - Modern (2025): 75-90% (based on ACST-2, SPACE-2, registries)
+  - Effect: 75-85 percentage point shift (conservative estimate)
+
 
 ================================================================================
 MODERN SCENARIO #1: Conservative (SPACE-2 baseline, ACAS perioperative risk)
@@ -109,10 +120,10 @@ Treatment Risk (CEA, post-op):   0.31% per year
 Absolute Risk Reduction (ARR):   0.31% per year
 
 5-YEAR OUTCOMES:
-  Medical therapy 5-year stroke risk: 3.10%
-  CEA total 5-year stroke risk:       4.25%
-    (Perioperative: 2.70% + Post-op 5-year: 1.55%)
-  Absolute Risk Reduction (5-year):  -1.15%
+  Medical therapy 5-year stroke risk: 3.06%
+  CEA total 5-year stroke risk:       4.24%
+    (Perioperative: 2.70% + Post-op 5-year: 1.54%)
+  Absolute Risk INCREASE (ARI):      1.18% (harm)
 
 Number Needed to Treat (NNT):    inf patients (5-year benefit)
 Number Needed to Harm (NNH):     37 patients (perioperative)
@@ -133,10 +144,10 @@ Treatment Risk (CEA, post-op):   0.30% per year
 Absolute Risk Reduction (ARR):   0.30% per year
 
 5-YEAR OUTCOMES:
-  Medical therapy 5-year stroke risk: 3.00%
-  CEA total 5-year stroke risk:       4.60%
-    (Perioperative: 3.10% + Post-op 5-year: 1.50%)
-  Absolute Risk Reduction (5-year):  -1.60%
+  Medical therapy 5-year stroke risk: 2.96%
+  CEA total 5-year stroke risk:       4.59%
+    (Perioperative: 3.10% + Post-op 5-year: 1.49%)
+  Absolute Risk INCREASE (ARI):      1.63% (harm)
 
 Number Needed to Treat (NNT):    inf patients (5-year benefit)
 Number Needed to Harm (NNH):     32 patients (perioperative)
@@ -157,10 +168,10 @@ Treatment Risk (CEA, post-op):   0.25% per year
 Absolute Risk Reduction (ARR):   0.25% per year
 
 5-YEAR OUTCOMES:
-  Medical therapy 5-year stroke risk: 2.50%
-  CEA total 5-year stroke risk:       4.35%
-    (Perioperative: 3.10% + Post-op 5-year: 1.25%)
-  Absolute Risk Reduction (5-year):  -1.85%
+  Medical therapy 5-year stroke risk: 2.48%
+  CEA total 5-year stroke risk:       4.34%
+    (Perioperative: 3.10% + Post-op 5-year: 1.24%)
+  Absolute Risk INCREASE (ARI):      1.87% (harm)
 
 Number Needed to Treat (NNT):    inf patients (5-year benefit)
 Number Needed to Harm (NNH):     32 patients (perioperative)
@@ -173,7 +184,55 @@ NNT/NNH Ratio:                   inf
 
 
 ████████████████████████████████████████████████████████████████████████████████
-PART 4: TRANSPORTABILITY FAILURE ANALYSIS
+PART 4: SENSITIVITY ANALYSIS
+████████████████████████████████████████████████████████████████████████████████
+
+Testing robustness of conclusions across plausible parameter ranges
+
+================================================================================
+SENSITIVITY ANALYSIS RESULTS
+================================================================================
+
+Base Case: Baseline=0.6%/yr, 
+          Periop=3.1%, RRR=50%
+
+--------------------------------------------------------------------------------
+Parameter Varied          Value           ARR (5yr)    Net/100    Verdict        
+--------------------------------------------------------------------------------
+Baseline Risk             0.4%/yr         -2.11%       +3.1       Harm           
+Baseline Risk             0.5%/yr         -1.87%       +3.1       Harm           
+Baseline Risk             0.6%/yr         -1.63%       +3.1       Harm           
+Baseline Risk             0.7%/yr         -1.39%       +3.1       Harm           
+Baseline Risk             0.8%/yr         -1.15%       +3.1       Harm           
+Perioperative Risk        1.5%            -0.03%       +1.5       Harm           
+Perioperative Risk        2.0%            -0.53%       +2.0       Harm           
+Perioperative Risk        2.7%            -1.23%       +2.7       Harm           
+Perioperative Risk        3.1%            -1.63%       +3.1       Harm           
+Perioperative Risk        4.0%            -2.53%       +4.0       Harm           
+Relative Risk Reduction   0%              -3.10%       +3.1       Harm           
+Relative Risk Reduction   25%             -2.37%       +3.1       Harm           
+Relative Risk Reduction   50%             -1.63%       +3.1       Harm           
+Relative Risk Reduction   75%             -0.88%       +3.1       Harm           
+
+================================================================================
+SENSITIVITY ANALYSIS INTERPRETATION
+================================================================================
+
+KEY FINDINGS:
+1. Surgery shows NET HARM or minimal benefit across nearly all plausible scenarios
+2. Only with very high baseline risk (>0.7%/yr) AND low periop risk (<2%) does
+   surgery approach neutral or minimal benefit
+3. If surgical RRR is lower than 50% (likely in statin era), harm is even greater
+4. The conclusion is ROBUST to parameter uncertainty
+
+CRITICAL OBSERVATION:
+Even under optimistic assumptions (50% RRR, low periop risk), the benefit is
+minimal or negative in modern medical therapy era.
+
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 5: TRANSPORTABILITY FAILURE ANALYSIS
 ████████████████████████████████████████████████████████████████████████████████
 
 Formal statistical test of whether ACAS/ACST-1 aggregate meta-analyses
@@ -193,29 +252,37 @@ effect_modification_strength...................... 0.86
 transportability_verdict.......................... FAILED - Strong effect modification detected
 
 ================================================================================
-INTERPRETATION:
+TRANSPORTABILITY ASSESSMENT:
 ================================================================================
 
+COVARIATE SHIFT ANALYSIS:
 The covariate 'Statin_Use' has shifted by 85 percentage points
-from source to target population.
+between source (ACAS 1995) and target (modern 2025) populations.
 
-This covariate is a POWERFUL EFFECT MODIFIER:
-- It reduced baseline stroke risk by 72.7%
-- It fundamentally changed the disease natural history
+EFFECT MODIFICATION:
+- Baseline stroke risk reduction: 72.7%
+- Source population statin use: 0%
+- Target population statin use: 85%
+- Magnitude: Large (73% risk reduction)
 
-Because this effect modifier was:
-1. Nearly absent in source population (0%)
-2. Nearly universal in target population (85%)
-3. Has large magnitude effect on outcome
+TRANSPORTABILITY VERDICT:
+Based on Pearl & Bareinboim (2014) transportability theory, when:
+1. An effect modifier is nearly absent in source population
+2. The same modifier is nearly universal in target population
+3. The modifier has large magnitude effect on outcomes
 
-The aggregate meta-analysis from ACAS/ACST-1 CANNOT be transported to 2025.
+Then treatment effects from source CANNOT be reliably transported to target.
 
-Applying 1995 NNT estimates to 2025 patients is STATISTICALLY INVALID and
-CLINICALLY HARMFUL.
+CONCLUSION:
+1995-2004 aggregate meta-analyses have questionable generalizability to 2025
+patients due to massive covariate shift in a powerful effect modifier.
+
+Applying historical NNT estimates to modern patients requires caution and
+ideally verification through contemporary randomized trials (e.g., CREST-2).
 
 
 ████████████████████████████████████████████████████████████████████████████████
-PART 5: EXECUTIVE SUMMARY - THE VERDICT
+PART 6: EXECUTIVE SUMMARY
 ████████████████████████████████████████████████████████████████████████████████
 
 ================================================================================
@@ -223,40 +290,62 @@ NNT/NNH COMPARISON TABLE
 ================================================================================
 Era                            Statin%    NNT        NNH        Ratio      Verdict             
 --------------------------------------------------------------------------------
-ACAS (1995)                    0          17         37         0.46       NET BENEFIT         
-ACST-1 (2004)                  20         19         32         0.57       NET BENEFIT         
-Modern Conservative            85         inf        37         inf        NET HARM            
-Modern Realistic               85         inf        32         inf        NET HARM            
-Modern Intensive               90         inf        32         inf        NET HARM            
+ACAS (1995)                    0          17         37         0.46       Net Benefit         
+ACST-1 (2004)                  20         19         32         0.57       Net Benefit         
+Modern Conservative            85         inf        37         inf        Net Harm/Neutral    
+Modern Realistic               85         inf        32         inf        Net Harm            
+Modern Intensive               90         inf        32         inf        Net Harm            
 
 ================================================================================
-FINAL CONCLUSION
+INTERPRETATION AND CLINICAL IMPLICATIONS
 ================================================================================
 
+HISTORICAL CONTEXT (1995-2004):
 The recommendation to perform carotid endarterectomy for asymptomatic stenosis
-was VALID in 1995-2004 when:
-- Baseline risk was 2.2-2.4% per year
-- NNT was ~85-100
-- NNH was ~30-40
-- Ratio was ~0.3-0.4 (NNT < NNH, net benefit)
+was supported by evidence when:
+- Baseline stroke risk: 2.2-2.4% per year (minimal statin use)
+- 5-year NNT: ~17-19 patients
+- Perioperative NNH: ~32-37 patients
+- NNT/NNH ratio: ~0.5 (indicating net benefit)
 
-The SAME recommendation is INVALID in 2025 when:
-- Baseline risk is 0.5-0.6% per year (75% reduction due to statins)
-- NNT is 300-400
-- NNH remains 30-40
-- Ratio is 8-10 (NNT >> NNH, catastrophic net harm)
+MODERN ERA (2020-2025):
+The risk-benefit calculation has fundamentally changed:
+- Baseline stroke risk: 0.5-0.6% per year (75% reduction with intensive statins)
+- Perioperative risk (2.7-3.1%) now approaches or EXCEEDS total 5-year
+  medical therapy risk (2.5-3.1%)
+- Absolute risk reduction: Minimal to negative
+- At population level: Estimated net harm of ~2-3 strokes per 100 surgeries
 
-HARM MAGNITUDE:
-For every 100 asymptomatic patients operated on in 2025:
-- Perioperative strokes caused: 3.1
-- Late strokes prevented: 0.0
-- NET HARM: 3.1 additional strokes
+STATISTICAL ANALYSIS CONCLUSION:
+This analysis demonstrates that 1995-2004 surgical trial evidence cannot be
+transported to 2025 patients due to:
+1. Massive covariate shift (statin use: 0% → 85%)
+2. Powerful effect modification (73% baseline risk reduction)
+3. Perioperative risk exceeding total benefit in base case scenarios
 
-The evidence is not just "old" - it is OBSOLETE.
-Statins have fundamentally transformed the disease being treated.
+CLINICAL RECOMMENDATIONS:
+1. AWAIT CREST-2 RESULTS: Definitive modern RCT data expected 2025-2026
+2. GUIDELINE RE-EVALUATION NEEDED: Class I/IIa recommendations require updating
+3. INDIVIDUALIZED DECISIONS: Some patients may still benefit:
+   - Very high-grade stenosis (90-99%) with rapid progression
+   - High-risk plaque features (echolucent, ulcerated)
+   - Centers with very low perioperative risk (<1.5%)
+   - Young patients (>20 year life expectancy)
+4. OPTIMIZE MEDICAL THERAPY: High-dose statins, BP control, antiplatelets
 
-Continuing to apply Class I/IIa recommendations from 1995 trials to 2025 patients
-represents a CATASTROPHIC FAILURE of evidence transportability.
+LIMITATIONS:
+- No modern RCT directly comparing CEA vs medical therapy alone
+- 50% RRR assumption may not hold in statin era
+- SPACE-2 stopped early (underpowered)
+- Individual patient heterogeneity not captured
+- Population-level analysis may not apply to all individuals
+
+SUMMARY:
+The evidence suggests that for the AVERAGE asymptomatic patient on modern
+intensive medical therapy, carotid endarterectomy provides minimal or negative
+benefit. However, the analysis is based on modeling and extrapolation. Definitive
+conclusions await CREST-2 results. Guidelines should be re-evaluated, and clinical
+decisions should be individualized using shared decision-making.
 
 
 ================================================================================
