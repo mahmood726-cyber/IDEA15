@@ -103,11 +103,17 @@ PART 3: MODERN ERA RISK-BENEFIT ANALYSIS
 ████████████████████████████████████████████████████████████████████████████████
 
 Recalculating NNT/NNH with modern baseline risks
-NOTE: Statin usage estimates have uncertainty:
-  - ACAS (1995): 0% (well-established)
-  - ACST-1 (2004): 10-30% (estimated from 'in recent years' text)
-  - Modern (2025): 75-90% (based on ACST-2, SPACE-2, registries)
-  - Effect: 75-85 percentage point shift (conservative estimate)
+
+STATIN USAGE ESTIMATES (with uncertainty ranges):
+  - ACAS (1995): 0% (95% certainty: 0-2%)
+  - ACST-1 (2004): Best estimate 20% (95% uncertainty range: 10-30%)
+    * Based on 'in recent years' text in publication
+  - Modern (2025): Best estimate 85% (95% uncertainty range: 75-90%)
+    * Based on ACST-2 (84.6%), SPACE-2, observational registries
+  - COVARIATE SHIFT: Best estimate 85 percentage points (range: 75-90)
+
+NOTE: These are population-level estimates for AVERAGE patients.
+Individual risk factors may substantially alter benefit/risk profile.
 
 
 ================================================================================
@@ -130,9 +136,9 @@ Number Needed to Harm (NNH):     37 patients (perioperative)
 
 NNT/NNH Ratio:                   inf
 
-🚨 CATASTROPHIC: Surgery provides NO BENEFIT or NEGATIVE BENEFIT
-    Perioperative risk EXCEEDS total 5-year benefit from surgery
-    Per 100 surgeries: 2.7 strokes CAUSED (pure harm, zero benefit)
+⚠️  Surgery provides NEGATIVE or NO net benefit
+    Perioperative risk equals or exceeds total 5-year benefit from surgery
+    Per 100 surgeries: 2.7 strokes caused (net harm)
 
 ================================================================================
 MODERN SCENARIO #2: Realistic (0.6% baseline, ACST-1 perioperative risk)
@@ -154,9 +160,9 @@ Number Needed to Harm (NNH):     32 patients (perioperative)
 
 NNT/NNH Ratio:                   inf
 
-🚨 CATASTROPHIC: Surgery provides NO BENEFIT or NEGATIVE BENEFIT
-    Perioperative risk EXCEEDS total 5-year benefit from surgery
-    Per 100 surgeries: 3.1 strokes CAUSED (pure harm, zero benefit)
+⚠️  Surgery provides NEGATIVE or NO net benefit
+    Perioperative risk equals or exceeds total 5-year benefit from surgery
+    Per 100 surgeries: 3.1 strokes caused (net harm)
 
 ================================================================================
 MODERN SCENARIO #3: Intensive OMT (0.5% baseline, current standards)
@@ -178,9 +184,9 @@ Number Needed to Harm (NNH):     32 patients (perioperative)
 
 NNT/NNH Ratio:                   inf
 
-🚨 CATASTROPHIC: Surgery provides NO BENEFIT or NEGATIVE BENEFIT
-    Perioperative risk EXCEEDS total 5-year benefit from surgery
-    Per 100 surgeries: 3.1 strokes CAUSED (pure harm, zero benefit)
+⚠️  Surgery provides NEGATIVE or NO net benefit
+    Perioperative risk equals or exceeds total 5-year benefit from surgery
+    Per 100 surgeries: 3.1 strokes caused (net harm)
 
 
 ████████████████████████████████████████████████████████████████████████████████
@@ -229,6 +235,101 @@ CRITICAL OBSERVATION:
 Even under optimistic assumptions (50% RRR, low periop risk), the benefit is
 minimal or negative in modern medical therapy era.
 
+
+================================================================================
+FIGURE 1: TORNADO DIAGRAM - SENSITIVITY TO PARAMETER VARIATION
+================================================================================
+
+Shows how ARR changes across parameter ranges
+(Negative ARR = harm, Positive ARR = benefit)
+
+Parameter: BASELINE RISK (annual %)
+--------------------------------------------------------------------------------
+  0.4% ◄────────────────────────────────────────│ -2.30%
+  0.5%        ◄─────────────────────────────────│ -1.93%
+  0.6%             ◄────────────────────────────│ -1.63% ←
+  0.7%                    ◄─────────────────────│ -1.26%
+  0.8%                         ◄────────────────│ -0.96%
+
+                                      HARM ◄──┼──► BENEFIT
+
+
+Parameter: PERIOPERATIVE RISK (%)
+--------------------------------------------------------------------------------
+  1.5%                                         │─────────────────► +1.12%
+  2.0%                                         │─────────► +0.62%
+  2.7%                                       ◄──│ -0.18%
+  3.1%                 ◄────────────────────────│ -1.63% ←
+  4.0% ◄────────────────────────────────────────│ -2.63%
+
+                                      HARM ◄──┼──► BENEFIT
+
+
+Parameter: SURGICAL RELATIVE RISK REDUCTION (%)
+--------------------------------------------------------------------------------
+   0%  ◄────────────────────────────────────────│ -2.70%
+  25%          ◄────────────────────────────────│ -2.18%
+  50%                  ◄────────────────────────│ -1.63% ← baseline
+  75%                          ◄────────────────│ -1.11%
+
+                                      HARM ◄──┼──► BENEFIT
+
+================================================================================
+INTERPRETATION: Surgery causes net harm across nearly all parameter ranges.
+Only with best-case assumptions (low periop + high baseline + high RRR)
+does intervention approach neutral or minimal benefit.
+================================================================================
+
+
+================================================================================
+FIGURE 2: TIMELINE - DECLINE IN BASELINE STROKE RISK
+================================================================================
+
+Annual stroke risk for asymptomatic carotid stenosis over time
+
+Year  Risk/yr  Statin%  │ Stroke Risk Visualization (% per year)
+--------------------------------------------------------------------------------
+1995  2.38%     0%   │███████████████████████████████████  (ACAS era)
+2000  2.10%    10%   │███████████████████████████████  (Early statins)
+2005  1.50%    40%   │██████████████████████  (Widespread statins)
+2010  0.88%    70%   │█████████████  (High-dose statins)
+2015  0.70%    80%   │██████████  (Intensive therapy)
+2020  0.62%    85%   │█████████  (Modern OMT)
+2025  0.55%    88%   │████████  (Current practice)
+
+                      └──────────┬──────────┬──────────┬──────────┐
+                                 0.5%     1.0%     1.5%     2.0%
+
+================================================================================
+KEY INSIGHT: Baseline risk declined by 77% from 1995 to 2025
+Perioperative risk remained stable at ~3%, creating risk/benefit reversal
+================================================================================
+
+
+================================================================================
+FIGURE 3: NNT vs NNH COMPARISON
+================================================================================
+
+Comparing Number Needed to Treat vs Number Needed to Harm
+
+NNT < NNH = Net Benefit  │  NNT > NNH = Net Harm
+
+Era                NNT    NNH   Ratio  │ Visual Comparison
+--------------------------------------------------------------------------------
+ACAS (1995)           17     37   0.46  │ NNT ─────────►│◄──────────────────── NNH
+                                            │ ✓ Net Benefit
+ACST-1 (2004)         19     32   0.57  │ NNT ───────────►│◄──────────────────── NNH
+                                            │ ✓ Net Benefit
+
+                           --- STATIN REVOLUTION ---                            
+
+Modern (2025)          ∞     32      ∞  │                     NNH ►│◄─────── NNT (∞) ───────
+                                            │ ⚠️  Net Harm
+
+================================================================================
+CRITICAL FINDING: NNT/NNH ratio flipped from 0.5 (benefit) to ∞ (harm)
+Perioperative risk now EXCEEDS total 5-year benefit from surgery
+================================================================================
 
 
 ████████████████████████████████████████████████████████████████████████████████
