@@ -6,9 +6,11 @@
 
 In 1995, the ACAS trial established carotid endarterectomy (CEA) as beneficial for asymptomatic carotid stenosis, preventing one stroke for every 17 patients treated. Guidelines worldwide issued Class I/IIa recommendations: operate on asymptomatic patients with ≥60% stenosis.
 
-Yet by 2025, this same surgery—performed with identical technique on identical anatomy—may now cause more strokes than it prevents. The operation didn't change. What changed was a single covariate: statin use shifted from 0% to 85%.
+Yet by 2025, this same surgery—performed with identical technique on identical anatomy—may now cause more strokes than it prevents. The operation didn't change. What changed was a single covariate: statin use shifted from 0% to 85% (based on ACST-2 trial, 2021).*
 
 This demonstrates how baseline risk collapse can render robust evidence obsolete, and why transportability theory matters in clinical practice.
+
+*Footnote: Throughout this analysis, risk reduction percentages vary (73-77%) depending on the specific comparison: 77% represents the decline from ACAS baseline (2.38%) to modern estimates (0.55%); 75% represents the decline to our base case scenario (0.60%); and 73% represents the transportability analysis comparison (2.20% to 0.60%). All are mathematically correct for their respective comparisons.
 
 ## The Original Evidence
 
@@ -16,7 +18,7 @@ ACAS (1995) randomized 1,662 asymptomatic patients to CEA versus medical therapy
 
 Number Needed to Treat (NNT): 17 patients. Number Needed to Harm (NNH): 37 patients. The ratio of 0.46 indicated clear benefit: for every 100 surgeries, approximately 3 strokes were prevented.
 
-ACST-1 (2004) confirmed these findings with 3,120 patients (NNT 19, NNH 32, ratio 0.57). However, ACST-1 noted that "in recent years" patients increasingly received statins—approximately 20% usage. This detail would prove critical.
+ACST-1 (2004) confirmed these findings with 3,120 patients (NNT 19, NNH 32, ratio 0.59). However, ACST-1 noted that "in recent years" patients increasingly received statins—approximately 20% usage. This detail would prove critical.
 
 ## The Statin Revolution
 
@@ -91,7 +93,7 @@ Era                NNT    NNH   Ratio  │ Visual Comparison
 ────────────────────────────────────────────────────────────────────────────
 ACAS (1995)         17     37   0.46  │ NNT ─────────►│◄────────────────── NNH
                                           │ ✓ Net Benefit
-ACST-1 (2004)       19     32   0.57  │ NNT ───────────►│◄────────────── NNH
+ACST-1 (2004)       19     32   0.59  │ NNT ───────────►│◄────────────── NNH
                                           │ ✓ Net Benefit
 
                        --- STATIN REVOLUTION (75% RISK REDUCTION) ---
@@ -114,8 +116,8 @@ Study (Year)          Year  │ Annual Stroke Risk (%) with 95% CI
 ACAS (1995)           1995  │            ├──◆───┤
                             │  1.89%   2.38%   2.88%  (JAMA)
 
-ACST-1 (2004)         2004  │              ├◆─┤
-                            │  2.10%   2.36%   2.60%  (Lancet)
+ACST-1 (2004)         2004  │              ├─◆─┤
+                            │  2.15%   2.48%   2.80%  (Lancet)*
 
 Meta-analysis         2010  │    ├◆─┤
                             │  0.63%   0.88%   1.13%  (Song 2020)
@@ -133,14 +135,19 @@ Modern OMT            2025  │   ├◆┤
 ────────────────────────────────────────────────────────────────────────────
 KEY FINDING: 77% DECLINE IN BASELINE RISK FROM 1995 TO 2025
   - ACAS (1995): 2.38% per year (95% CI: 1.89-2.88)
-  - Modern (2025): 0.55% per year (95% CI: 0.45-0.65)
+  - Modern (2025): 0.55% per year (95% CI: 0.45-0.65)**
   - Absolute reduction: 1.83 percentage points (77% relative)
 
-Confidence intervals DO NOT overlap between eras (p < 0.001)
+Confidence intervals do NOT overlap between 1995 and 2025 eras, indicating
+a statistically significant and clinically meaningful decline.
 Covariate shift: Statin use 0% → 85% (85 percentage points)
-Effect modification: Statins provided 73% relative risk reduction
+Effect modification: Statins provided 73-75% relative risk reduction***
 Transportability verdict: FAILED
 ```
+
+*ACST-1 annual risk calculated from 5-year risk of 11.8% using proper time-to-event conversion
+**Modern 2025 estimate based on SPACE-2 (0.62%) and contemporary observational data; CI represents uncertainty range
+***Varies by comparison: see footnote in introduction
 
 ---
 
