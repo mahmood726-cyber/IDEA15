@@ -1,0 +1,382 @@
+================================================================================
+ADVANCED STATISTICAL ANALYSIS
+Carotid Endarterectomy Evidence Obsolescence
+================================================================================
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 1: BAYESIAN HIERARCHICAL META-ANALYSIS
+████████████████████████████████████████████████████████████████████████████████
+
+Synthesizing evidence across trials with proper uncertainty quantification
+Using MCMC sampling (50,000 iterations, 10,000 burn-in)
+
+--------------------------------------------------------------------------------
+POSTERIOR ESTIMATES:
+--------------------------------------------------------------------------------
+
+Pooled Effect (log RR):
+  Posterior Mean: -0.433
+  95% Credible Interval: [-1.070, 0.253]
+  Posterior SD: 0.347
+
+Pooled Relative Risk:
+  Posterior Mean RR: 0.649
+  95% Credible Interval: [0.343, 1.288]
+
+Temporal Trend (per year):
+  Coefficient: 0.3506
+  95% CI: [-0.2802, 0.9181]
+  Interpretation: Increasing harm over time
+
+Between-Study Heterogeneity:
+  Tau (SD): 0.363
+  I²: 55.4% (95% CI: [0.8%, 98.8%])
+  Interpretation: substantial heterogeneity
+
+Bayesian Inference:
+  Probability that surgery is harmful (RR > 1): 5.9%
+  Probability that surgery is beneficial (RR < 1): 94.1%
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 2: PROBABILISTIC SENSITIVITY ANALYSIS
+████████████████████████████████████████████████████████████████████████████████
+
+Monte Carlo simulation with 100,000 iterations
+Simultaneously varying all parameters according to uncertainty distributions
+
+--------------------------------------------------------------------------------
+PROBABILISTIC SENSITIVITY ANALYSIS RESULTS:
+--------------------------------------------------------------------------------
+
+Input Parameter Distributions (after sampling):
+  Baseline Risk (%/year):
+    Mean: 0.60
+    95% Range: [0.40, 0.80]
+  Perioperative Risk (%):
+    Mean: 3.10
+    95% Range: [2.12, 4.08]
+  Relative Risk Reduction:
+    Mean: 0.50
+    95% Range: [0.21, 0.79]
+
+Outcome Distributions:
+  5-Year ARR (%):
+    Mean: -1.63%
+    Median: -1.64%
+    95% Uncertainty Interval: [-2.98%, -0.18%]
+    IQR: [-2.11%, -1.16%]
+
+  Net Benefit (per 100 patients):
+    Expected Value: -1.63
+    95% UI: [-2.98, -0.18]
+
+Probabilistic Decision Analysis:
+  Probability of Net Harm: 98.6%
+  Probability of Minimal Benefit: 1.2%
+  Probability of Meaningful Benefit: 0.2%
+
+Value of Information:
+  Expected Net Benefit: -1.63 per 100 patients
+  Decision Uncertainty (SD): 0.71
+
+Decision Recommendation: STRONG evidence for harm
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 3: META-REGRESSION AND HETEROGENEITY ASSESSMENT
+████████████████████████████████████████████████████████████████████████████████
+
+Analyzing temporal trends and sources of heterogeneity
+
+--------------------------------------------------------------------------------
+META-REGRESSION RESULTS:
+--------------------------------------------------------------------------------
+
+Regression Coefficients:
+
+  intercept:
+    Estimate: 38.0586
+    SE: 130.7811
+    95% CI: [-218.2723, 294.3895]
+    Z-score: 0.29
+    P-value: 0.7710
+
+  year:
+    Estimate: -0.0195
+    SE: 0.0655
+    95% CI: [-0.1478, 0.1089]
+    Z-score: -0.30
+    P-value: 0.7663
+    Significance: ns
+
+  statin_pct:
+    Estimate: 0.0168
+    SE: 0.0193
+    95% CI: [-0.0210, 0.0546]
+    Z-score: 0.87
+    P-value: 0.3840
+    Significance: ns
+
+Heterogeneity Statistics:
+  Cochran's Q: 0.00 (df = 0)
+  P-value: nan
+  I² statistic: 100.0%
+  H² statistic: 1.00
+  Tau² (between-study variance): 0.0000
+  Tau (between-study SD): 0.0000
+
+Interpretation:
+  Considerable heterogeneity - very large variation between studies
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 4: SURVIVAL ANALYSIS - RESTRICTED MEAN SURVIVAL TIME
+████████████████████████████████████████████████████████████████████████████████
+
+RMST provides clinically interpretable alternative to hazard ratios
+
+--------------------------------------------------------------------------------
+RMST ANALYSIS (5-year horizon):
+--------------------------------------------------------------------------------
+
+ACAS (1995):
+  Medical Therapy RMST: 4.720 years
+  CEA RMST: 4.940 years
+  Difference: 0.220 years (2.6 months)
+  Treatment gains 2.6 months of stroke-free survival
+
+Modern Conservative:
+  Medical Therapy RMST: 4.923 years
+  CEA RMST: 4.961 years
+  Difference: 0.038 years (0.5 months)
+  Treatment gains 0.5 months of stroke-free survival
+
+Modern Realistic:
+  Medical Therapy RMST: 4.926 years
+  CEA RMST: 4.963 years
+  Difference: 0.037 years (0.4 months)
+  Treatment gains 0.4 months of stroke-free survival
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 5: TRANSPORTABILITY ANALYSIS WITH IPSW
+████████████████████████████████████████████████████████████████████████████████
+
+Inverse Probability of Selection Weighting to transport effects
+
+--------------------------------------------------------------------------------
+IPSW WEIGHTING RESULTS:
+--------------------------------------------------------------------------------
+
+Weight Distribution:
+  Min: 1.000
+  Max: 1.000
+  Mean: 1.000
+  Median: 1.000
+  SD: 0.000
+
+Effective Sample Size: 100.0 (out of 100)
+
+Covariate Balance Assessment:
+Covariate            Source (Unweighted)  Target          Source (Weighted)    SMD Before   SMD After   
+--------------------------------------------------------------------------------
+statin_usage_pct     -0.52                85.65           -0.52                -1.964       -1.964      
+age                  67.18                70.85           67.18                -0.487       -0.487      
+
+Interpretation:
+  SMD < 0.1 indicates good balance
+  Weighting partially balanced covariates
+
+Transported Effect Estimate:
+  Original (source): log(RR) = -0.790
+  Transported (target): log(RR) = -0.790
+  95% CI: [-0.827, -0.753]
+  RR = 0.454
+  Effective N: 100.0
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 6: TREATMENT EFFECT HETEROGENEITY ANALYSIS
+████████████████████████████████████████████████████████████████████████████████
+
+Risk-stratified analysis to identify who benefits
+
+--------------------------------------------------------------------------------
+RISK-STRATIFIED OUTCOMES:
+--------------------------------------------------------------------------------
+
+Risk Stratum              Baseline     ARR (5yr)    NNT        NNH        Verdict             
+--------------------------------------------------------------------------------
+Very Low (<0.4%)          0.30         -2.36        ∞          32         Harm                
+Low (0.4-0.6%)            0.50         -1.87        ∞          32         Harm                
+Moderate (0.6-0.8%)       0.70         -1.39        ∞          32         Harm                
+High (0.8-1.0%)           0.90         -0.91        ∞          32         Harm                
+Very High (>1.0%)         1.20         -0.21        ∞          32         Harm                
+
+Key Finding:
+  Surgery shows net benefit only for patients with baseline risk > 0.7%/year
+  For average modern patient (0.5-0.6%/year), surgery causes net harm
+
+Individualized Risk Prediction Examples:
+
+  65yo male, 70% stenosis, on statin:
+    Predicted annual risk: 0.22%
+    5-year ARR: -2.56%
+    Recommendation: Harm
+
+  75yo male, 90% stenosis, on statin:
+    Predicted annual risk: 0.38%
+    5-year ARR: -2.17%
+    Recommendation: Harm
+
+  70yo female, 65% stenosis, on statin:
+    Predicted annual risk: 0.18%
+    5-year ARR: -2.65%
+    Recommendation: Harm
+
+
+████████████████████████████████████████████████████████████████████████████████
+PART 7: GRADE EVIDENCE QUALITY ASSESSMENT
+████████████████████████████████████████████████████████████████████████████████
+
+Systematic evaluation of evidence quality
+
+--------------------------------------------------------------------------------
+HISTORICAL EVIDENCE (ACAS/ACST-1, 1995-2004):
+--------------------------------------------------------------------------------
+
+Starting Quality: HIGH (RCTs)
+
+Downgrades:
+  Risk Of Bias: 0 levels
+  Inconsistency: 0 levels
+  Indirectness: 0 levels
+  Imprecision: 0 levels
+  Publication Bias: 0 levels
+
+Total Downgrades: 0
+Final Quality: HIGH
+Interpretation: High confidence in effect estimate
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+MODERN ERA APPLICABILITY (2025):
+--------------------------------------------------------------------------------
+
+Starting Quality: HIGH (based on historical RCTs)
+
+Downgrades:
+  Risk Of Bias: 0 levels
+  Inconsistency: 1 levels
+  Indirectness: 2 levels
+  Imprecision: 1 levels
+  Publication Bias: 0 levels
+
+Key Concerns:
+  - Indirectness (very serious): Massive covariate shift (statin use 0% → 85%)
+  - Inconsistency (serious): Temporal heterogeneity in baseline risks
+  - Imprecision (serious): Limited modern RCT data (SPACE-2 stopped early)
+
+Total Downgrades: 4
+Final Quality: VERY_LOW
+Interpretation: Very low confidence in effect estimate
+
+Conclusion:
+  Historical evidence was HIGH quality for 1995 patients
+  Same evidence is VERY_LOW quality for 2025 patients
+  Reason: Transportability failure due to effect modification
+
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
+
+Results saved to: advanced_analysis_results.json
+
+Key Findings:
+  1. Bayesian analysis: 5.9% probability of harm
+  2. PSA: 98.6% of scenarios show harm
+  3. Only high-risk patients (>0.7%/year) may benefit
+  4. Evidence quality: HIGH (1995) → VERY_LOW (2025)
+  5. Recommendation: Urgent guideline re-evaluation needed
+================================================================================

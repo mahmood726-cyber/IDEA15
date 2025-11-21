@@ -1,0 +1,244 @@
+{
+  "analysis_date": "2025-01-17",
+  "methodology": "Advanced statistical methods including Bayesian hierarchical meta-analysis, probabilistic sensitivity analysis, meta-regression, RMST, IPSW transportability, treatment effect heterogeneity, and GRADE assessment",
+  "bayesian_meta_analysis": {
+    "pooled_effect_log_rr": {
+      "mean": -0.43270797620377316,
+      "median": -0.44329171559120206,
+      "sd": 0.3466821970015208,
+      "ci_2.5": -1.0703022787193157,
+      "ci_97.5": 0.2527259021723555,
+      "ci_90_lower": -0.8679111553136736,
+      "ci_90_upper": 0.0460855610375634
+    },
+    "pooled_relative_risk": {
+      "mean": 0.6487499145585054,
+      "ci_lower": 0.342904848912528,
+      "ci_upper": 1.2875303192008605
+    },
+    "temporal_trend": {
+      "mean": 0.3505764997789779,
+      "median": 0.3577504742749245,
+      "sd": 0.2972919530643408,
+      "ci_2.5": -0.2801928479754632,
+      "ci_97.5": 0.9181050035158376,
+      "ci_90_lower": -0.11039251680357894,
+      "ci_90_upper": 0.7851996949004808
+    },
+    "heterogeneity": {
+      "tau": {
+        "mean": 0.3628196020240428,
+        "median": 0.2245976296357961,
+        "sd": 0.43062821094279746,
+        "ci_2.5": 0.01601321013245296,
+        "ci_97.5": 1.6515342870712753,
+        "ci_90_lower": 0.027117208135291528,
+        "ci_90_upper": 1.199381618197279
+      },
+      "I2_percent": {
+        "mean": 55.41026827698385,
+        "median": 60.89039308220595,
+        "sd": 32.588146647123075,
+        "ci_2.5": 0.7852142885984611,
+        "ci_97.5": 98.82607228267482,
+        "ci_90_lower": 2.219210626254759,
+        "ci_90_upper": 97.79729131517692
+      }
+    },
+    "probability_of_harm": 5.93
+  },
+  "probabilistic_sensitivity_analysis": {
+    "input_parameters": {
+      "baseline_risk": {
+        "mean": 0.6002693148930454,
+        "median": 0.6001115664167915,
+        "sd": 0.09982855003357753,
+        "ci_2.5": 0.40477045108936466,
+        "ci_97.5": 0.7961769517934352,
+        "iqr_25": 0.5332714583357904,
+        "iqr_75": 0.6675701117026174,
+        "ci_90_lower": 0.43616896074099065,
+        "ci_90_upper": 0.7649932362184764
+      },
+      "periop_risk": {
+        "mean": 3.1001007971874692,
+        "median": 3.1006190553301325,
+        "sd": 0.49980477816580804,
+        "ci_2.5": 2.1205789821251293,
+        "ci_97.5": 4.083740651676663,
+        "iqr_25": 2.763161006111566,
+        "iqr_75": 3.4356868772921576,
+        "ci_90_lower": 2.2750820251734334,
+        "ci_90_upper": 3.9212167481280678
+      },
+      "rrr": {
+        "mean": 0.49986752761632336,
+        "median": 0.4995613408950775,
+        "sd": 0.14926475705129535,
+        "ci_2.5": 0.20654787689343282,
+        "ci_97.5": 0.7945796860428089,
+        "iqr_25": 0.3986599717374629,
+        "iqr_75": 0.6010270214618392,
+        "ci_90_lower": 0.2543550369856308,
+        "ci_90_upper": 0.7459725032922065
+      }
+    },
+    "outcomes": {
+      "arr_5yr_percent": {
+        "mean": -1.626524525931653,
+        "median": -1.6417605177609147,
+        "sd": 0.7125469895246346,
+        "ci_2.5": -2.976337987223741,
+        "ci_97.5": -0.18365618067661538,
+        "iqr_25": -2.1142994056160247,
+        "iqr_75": -1.1557397236047855,
+        "ci_90_lower": -2.765959100514832,
+        "ci_90_upper": -0.4265442989679147
+      },
+      "net_benefit_per_100": {
+        "mean": -1.626524525931653,
+        "median": -1.6417605177609147,
+        "sd": 0.7125469895246346,
+        "ci_2.5": -2.976337987223741,
+        "ci_97.5": -0.18365618067661538,
+        "iqr_25": -2.1142994056160247,
+        "iqr_75": -1.1557397236047855,
+        "ci_90_lower": -2.765959100514832,
+        "ci_90_upper": -0.4265442989679147
+      }
+    },
+    "probabilities": {
+      "prob_harm_percent": 98.585,
+      "prob_minimal_benefit_percent": 1.17,
+      "prob_meaningful_benefit_percent": 0.245
+    },
+    "value_of_information": {
+      "expected_value": -1.626524525931653,
+      "uncertainty_sd": 0.7125469895246346
+    }
+  },
+  "meta_regression": {
+    "coefficients": {
+      "intercept": {
+        "estimate": 38.058642891008134,
+        "se": 130.78107239741087,
+        "ci_lower": -218.27225900791714,
+        "ci_upper": 294.38954478993344,
+        "z_score": 0.29101032889038764,
+        "p_value": 0.7710434199117968
+      },
+      "year": {
+        "estimate": -0.01946625146892838,
+        "se": 0.06549783311515604,
+        "ci_lower": -0.14784200437463424,
+        "ci_upper": 0.10890950143677747,
+        "z_score": -0.2972045110973898,
+        "p_value": 0.766310378040572
+      },
+      "statin_pct": {
+        "estimate": 0.016776945665252136,
+        "se": 0.019273508865576692,
+        "ci_lower": -0.020999131711278176,
+        "ci_upper": 0.054553023041782445,
+        "z_score": 0.8704665965218443,
+        "p_value": 0.3840454661626722
+      }
+    },
+    "heterogeneity": {
+      "Q": 1.9511163615057166e-21,
+      "df": 0,
+      "p_value_Q": NaN,
+      "I2_percent": 100.0,
+      "H2": 1.0,
+      "tau2": 4.099241583357944e-23,
+      "tau": 6.402531986142626e-12
+    }
+  },
+  "treatment_heterogeneity": {
+    "Very Low (<0.4%)": {
+      "baseline_annual_risk": 0.3,
+      "baseline_5yr_risk": 1.4910269595242998,
+      "treatment_5yr_risk": 3.847753372469484,
+      "arr_5yr": -2.3567264129451844,
+      "nnt": Infinity,
+      "nnh": 32.25806451612903,
+      "nnt_nnh_ratio": Infinity,
+      "benefit_category": "Harm"
+    },
+    "Low (0.4-0.6%)": {
+      "baseline_annual_risk": 0.5,
+      "baseline_5yr_risk": 2.475124687812502,
+      "treatment_5yr_risk": 4.343765605478486,
+      "arr_5yr": -1.8686409176659842,
+      "nnt": Infinity,
+      "nnh": 32.25806451612903,
+      "nnt_nnh_ratio": Infinity,
+      "benefit_category": "Harm"
+    },
+    "Moderate (0.6-0.8%)": {
+      "baseline_annual_risk": 0.7,
+      "baseline_5yr_risk": 3.4513418011807073,
+      "treatment_5yr_risk": 4.8377928000212425,
+      "arr_5yr": -1.3864509988405351,
+      "nnt": Infinity,
+      "nnh": 32.25806451612903,
+      "nnt_nnh_ratio": Infinity,
+      "benefit_category": "Harm"
+    },
+    "High (0.8-1.0%)": {
+      "baseline_annual_risk": 0.9,
+      "baseline_5yr_risk": 4.419725725404899,
+      "treatment_5yr_risk": 5.329840920153248,
+      "arr_5yr": -0.9101151947483483,
+      "nnt": Infinity,
+      "nnh": 32.25806451612903,
+      "nnt_nnh_ratio": Infinity,
+      "benefit_category": "Harm"
+    },
+    "Very High (>1.0%)": {
+      "baseline_annual_risk": 1.2,
+      "baseline_5yr_risk": 5.85771765688321,
+      "treatment_5yr_risk": 6.0642153527776,
+      "arr_5yr": -0.20649769589438982,
+      "nnt": Infinity,
+      "nnh": 32.25806451612903,
+      "nnt_nnh_ratio": Infinity,
+      "benefit_category": "Harm"
+    }
+  },
+  "grade_assessment": {
+    "historical_1995_2004": {
+      "starting_quality": "high",
+      "final_quality": "high",
+      "downgrades": {
+        "risk_of_bias": 0,
+        "inconsistency": 0,
+        "indirectness": 0,
+        "imprecision": 0,
+        "publication_bias": 0
+      },
+      "total_downgrades": 0,
+      "interpretation": "High confidence in effect estimate"
+    },
+    "modern_2025_applicability": {
+      "starting_quality": "high",
+      "final_quality": "very_low",
+      "downgrades": {
+        "risk_of_bias": 0,
+        "inconsistency": 1,
+        "indirectness": 2,
+        "imprecision": 1,
+        "publication_bias": 0
+      },
+      "total_downgrades": 4,
+      "interpretation": "Very low confidence in effect estimate"
+    }
+  },
+  "executive_summary": {
+    "bayesian_conclusion": "5.9% probability that surgery is harmful in modern era",
+    "psa_conclusion": "98.6% of simulations show net harm",
+    "heterogeneity_conclusion": "Only high-risk patients (>0.7%/year) likely to benefit",
+    "grade_conclusion": "Evidence quality downgraded from HIGH to VERY_LOW due to transportability failure",
+    "overall_recommendation": "Guidelines require urgent re-evaluation. Modern RCT (CREST-2) critically needed."
+  }
+}
